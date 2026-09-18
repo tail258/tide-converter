@@ -1,0 +1,232 @@
+[
+  {
+    "test": "PNG to JPEG",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "JPEG dimensions preserved",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "JPEG to PNG",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "JPEG to PNG preserves decoded pixels",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "Transparent PNG preserved",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "PNG alpha pixels unchanged",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "Transparent PNG to white JPEG",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "JPEG alpha becomes white",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "Low quality JPEG",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "Quality changes file size",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "Same folder name collision",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "Repeated output gets unique name",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "No overwrite",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "PNG and JPEG merge to PDF",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "Merged PDF has 2 pages",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "JPEG directly embedded",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "Original JPEG stream retained",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "Lossy A4 PDF",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "PDF to PNG all pages",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "All PDF pages exported",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "PDF respects source DPI and output DPI",
+    "passed": true,
+    "detail": "320x240"
+  },
+  {
+    "test": "PDF to JPEG selected page",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "Page selection",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "JPEG PDF output includes requested DPI",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "Invalid page range fails cleanly",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "Corrupt PDF fails cleanly",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "Page range parser deduplicates",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "Cancellation honored",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "Active worker cancellation leaves no output",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "DOCX fixture generated",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "word DOCX to DOC",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "word DOC to DOCX",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "word DOCX to PDF",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "word Word pagination retained",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "word DOC to PDF",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "libreoffice DOCX to DOC",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "libreoffice DOC to DOCX",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "libreoffice DOCX to PDF",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "libreoffice Word pagination retained",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "libreoffice DOC to PDF",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "UI rejects duplicate files",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "UI merge ordering changes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "UI conversion completes",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "UI quality control follows JPEG format",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "UI continues batch after failed input",
+    "passed": true,
+    "detail": ""
+  },
+  {
+    "test": "Minimum window keeps start button visible",
+    "passed": true,
+    "detail": ""
+  }
+]

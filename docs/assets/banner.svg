@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+ <title id="title">Tide · 潮汐转档</title><desc id="desc">A calmer way to convert. Local, offline file conversion for Windows.</desc>
+ <defs><linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#404e5b"/><stop offset="1" stop-color="#677b8f"/></linearGradient><clipPath id="round"><rect width="1200" height="300" rx="24"/></clipPath></defs>
+ <g clip-path="url(#round)"><rect width="1200" height="300" fill="url(#sea)"/>
+ <path d="M750 310C870 130 970 340 1250 80V320Z" fill="#8fa0b8" opacity=".25"/><path d="M740 350C900 190 1070 360 1260 150V350Z" fill="#ccc9c6" opacity=".18"/>
+ <g fill="none" stroke-linecap="round" stroke-width="7"><path d="M68 90C89 65 120 108 148 81" stroke="#ccc9c6"/><path d="M68 113C89 88 120 131 148 104" stroke="#8fa0b8"/><path d="M68 136C89 111 120 154 148 127" stroke="#f3f6f8"/></g>
+ <text x="185" y="110" fill="#ffffff" font-size="44" font-weight="600" font-family="Segoe UI,Microsoft YaHei,sans-serif">Tide <tspan font-size="30" fill="#d5dee7">/ 潮汐转档</tspan></text>
+ <text x="187" y="153" fill="#d4dfe9" font-size="18" font-family="Segoe UI,Microsoft YaHei,sans-serif">日常文件，从容转换。</text>
+ <text x="68" y="218" fill="#f1f4f7" font-size="23" font-family="Segoe UI,sans-serif">A calmer way to convert.</text>
+ <text x="68" y="252" fill="#c1cdd8" font-size="12" letter-spacing="3" font-family="Segoe UI,sans-serif">WINDOWS · LOCAL · OFFLINE</text>
+ <g transform="translate(958 223)"><rect width="30" height="10" rx="5" fill="#404e5b"/><rect x="39" width="30" height="10" rx="5" fill="#677b8f"/><rect x="78" width="30" height="10" rx="5" fill="#8fa0b8"/><rect x="117" width="30" height="10" rx="5" fill="#948f8c"/><rect x="156" width="30" height="10" rx="5" fill="#ccc9c6"/></g>
+ </g>
+</svg>

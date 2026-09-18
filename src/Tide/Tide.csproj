@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Tide</AssemblyName>
+    <RootNamespace>Tide</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Tide.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Product>潮汐转档</Product>
+    <Description>本地 Windows 文档与图片格式转换工具</Description>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup><PackageReference Include="PDFsharp" Version="6.2.4" /></ItemGroup>
+  <ItemGroup><Resource Include="Assets\Tide.ico" /></ItemGroup>
+</Project>
