@@ -45,7 +45,13 @@ public partial class MainWindow : Window
         _mode = mode;
         Heading.Text = mode switch { ConvertMode.Documents => "文档转换", ConvertMode.PdfImages => "PDF 转图片", ConvertMode.ImagePdf => "图片转 PDF", _ => "图片互转" };
         Subtitle.Text = mode switch { ConvertMode.Documents => "保留熟悉的排版，为文档换一种格式。", ConvertMode.PdfImages => "把每一页，变成清晰可用的图片。", ConvertMode.ImagePdf => "把散落的图片，收进一份有序的文档。", _ => "在清晰与轻巧之间，找到合适的平衡。" };
-        AcceptLabel.Text = mode switch { ConvertMode.Documents => "DOC  /  DOCX", ConvertMode.PdfImages => "PDF  ·  支持多页", _ => "PNG  /  JPG  /  JPEG" };
+        AcceptLabel.Text = mode switch
+        {
+            ConvertMode.Documents => "DOC  /  DOCX",
+            ConvertMode.PdfImages => "PDF  ·  支持多页",
+            ConvertMode.Images => "PNG  /  JPG  /  JPEG  /  HEIC  /  HEIF",
+            _ => "PNG  /  JPG  /  JPEG"
+        };
         FormatBox.ItemsSource = mode switch { ConvertMode.Documents => new[] { "PDF", "DOCX", "DOC" }, ConvertMode.ImagePdf => new[] { "PDF" }, _ => new[] { "PNG", "JPG" } };
         FormatBox.SelectedIndex = 0;
         DocumentOptions.Visibility = mode == ConvertMode.Documents ? Visibility.Visible : Visibility.Collapsed;
@@ -107,8 +113,23 @@ public partial class MainWindow : Window
     }
     private void Add_Click(object sender, RoutedEventArgs e)
     {
-        var dialog = new OpenFileDialog { Multiselect = true, Title = "添加需要转换的文件", Filter = _mode switch { ConvertMode.Documents => "Word 文档|*.doc;*.docx", ConvertMode.PdfImages => "PDF 文档|*.pdf", _ => "图片|*.png;*.jpg;*.jpeg" } };
+        var dialog = new OpenFileDialog { Multiselect = true, Title = "添加需要转换的文件", Filter = _mode switch
+        {
+            ConvertMode.Documents => "Word 文档|*.doc;*.docx",
+            ConvertMode.PdfImages => "PDF 文档|*.pdf",
+            ConvertMode.Images => "图片|*.png;*.jpg;*.jpeg;*.heic;*.heif",
+            _ => "图片|*.png;*.jpg;*.jpeg"
+        } };
         if (dialog.ShowDialog(this) == true) AddFiles(dialog.FileNames);
+    }
+    private async void Handwriting_Click(object sender, RoutedEventArgs e)
+    {
+        var image = FileList.SelectedItems.Count == 1 && FileList.SelectedItem is QueueItem item &&
+            HandwritingEditor.Accepts(item.Path) && File.Exists(item.Path) ? item.Path : null;
+        HandwritingButton.IsEnabled = false;
+        try { await HandwritingEditor.OpenAsync(image); }
+        catch (Exception ex) { ShowError(ex.Message); }
+        finally { HandwritingButton.IsEnabled = true; }
     }
     private void Empty_Click(object sender, MouseButtonEventArgs e) { if (!_busy) Add_Click(sender,e); }
     private void Window_Drop(object sender, DragEventArgs e) { if (!_busy && e.Data.GetData(DataFormats.FileDrop) is string[] paths) AddFiles(paths); }
@@ -200,7 +221,7 @@ public partial class MainWindow : Window
         else { try { if(_ready) Settings.Save(ReadOptions()); } catch { } }
     }
     private void Help_Click(object sender, RoutedEventArgs e) => MessageBox.Show(this,
-        "1. 在左侧选择转换类型，拖入文件或点击「添加文件」。\n2. 选择目标格式、质量与保存目录，然后开始转换。\n3. 双击完成条目打开结果；右键可定位原文件。\n\n图片合并：用 ↑ ↓ 调整顺序；取消勾选合并可逐张生成 PDF。\nPDF 页码：留空表示全部，可填写 1-3,5。\n快捷键：Ctrl+O 添加，Ctrl+V 粘贴文件，Delete 移除，Esc 取消。\n\n质量说明：PNG 无损保存像素；JPG 始终有损。PDF 转图片属于栅格化，不能保留可编辑文字。图片转 PDF 默认不降采样。DOCX 转旧版 DOC 可能丢失新功能。\n\n文档转换需要本机 Word 或 LibreOffice。Word 无响应时可切换 LibreOffice；每个任务超时上限为 5 分钟。加密、损坏或受保护的文件可能无法转换。PDF 转 Word 不在本工具范围内。\n\n所有转换均在本地完成，输出重名自动编号。",
+        "1. 在左侧选择转换类型，拖入文件或点击「添加文件」。\n2. 选择目标格式、质量与保存目录，然后开始转换。\n3. 双击完成条目打开结果；右键可定位原文件。\n\n图片合并：用 ↑ ↓ 调整顺序；取消勾选合并可逐张生成 PDF。\nPDF 页码：留空表示全部，可填写 1-3,5。\n快捷键：Ctrl+O 添加，Ctrl+V 粘贴文件，Delete 移除，Esc 取消。\n\n手写笔迹编辑：从左侧打开，可预览识别并调整 JPG 笔画。内置报告版式支持自动分区，其他版式可手动选区。\n\n质量说明：PNG 无损保存像素；JPG 始终有损。PDF 转图片属于栅格化，不能保留可编辑文字。图片转 PDF 默认不降采样。DOCX 转旧版 DOC 可能丢失新功能。\n\n文档转换需要本机 Word 或 LibreOffice。Word 无响应时可切换 LibreOffice；每个任务超时上限为 5 分钟。加密、损坏或受保护的文件可能无法转换。PDF 转 Word 不在本工具范围内。\n\n所有转换均在本地完成，输出重名自动编号。",
         "潮汐转档 · 使用说明",MessageBoxButton.OK,MessageBoxImage.Information);
     private void ShowError(string message) => MessageBox.Show(this,message,"请检查设置",MessageBoxButton.OK,MessageBoxImage.Warning);
     public void SaveScreenshot(string path)

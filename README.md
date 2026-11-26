@@ -31,7 +31,7 @@
 | **文档转换** | DOC ↔ DOCX，DOC / DOCX → PDF | Word 优先、LibreOffice 备用 |
 | **PDF 转图片** | PDF → PNG / JPG | 多页导出、指定页码、96–600 DPI |
 | **图片转 PDF** | PNG / JPG / JPEG → PDF | 单图或多图合并、调整顺序、原图尺寸 / A4 |
-| **图片互转** | PNG ↔ JPG | JPG 质量 1–100、PNG 透明通道 |
+| **图片互转** | PNG ↔ JPG、HEIC / HEIF → PNG / JPG | JPG 质量 1–100、PNG 透明通道 |
 
 - **本地处理**：无需账户，转换过程不上传文件。
 - **批量操作**：拖放添加、去重、队列排序、进度与取消。

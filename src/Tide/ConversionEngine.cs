@@ -17,8 +17,16 @@ public static class ConversionEngine
     public static bool Accepts(ConvertMode mode, string path)
     {
         var ext = Path.GetExtension(path).ToLowerInvariant();
-        return mode switch { ConvertMode.Documents => ext is ".doc" or ".docx", ConvertMode.PdfImages => ext == ".pdf", _ => ext is ".png" or ".jpg" or ".jpeg" };
+        return mode switch
+        {
+            ConvertMode.Documents => ext is ".doc" or ".docx",
+            ConvertMode.PdfImages => ext == ".pdf",
+            ConvertMode.Images when IsHeifExtension(ext) => true,
+            _ => ext is ".png" or ".jpg" or ".jpeg"
+        };
     }
+    private static bool IsHeifExtension(string extension) => extension is ".heic" or ".heif";
+
     public static async Task<WorkerResult> RunAsync(WorkerRequest req)
     {
         var result = new WorkerResult();
@@ -52,10 +60,20 @@ public static class ConversionEngine
     public static BitmapSource LoadImage(string path)
     {
         using var stream = File.OpenRead(path);
-        var decoder = BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
-        BitmapSource bitmap = decoder.Frames[0];
+        BitmapFrame frame;
+        try
+        {
+            var decoder = BitmapDecoder.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
+            frame = decoder.Frames[0];
+        }
+        catch (Exception ex) when (IsHeifExtension(Path.GetExtension(path).ToLowerInvariant()) &&
+            ex is NotSupportedException or FileFormatException or COMException)
+        {
+            throw new InvalidDataException("无法解码 HEIC/HEIF。请确认文件能在 Windows 照片中打开，并根据提示检查 HEIF 图像扩展和 HEVC 视频扩展。", ex);
+        }
+        BitmapSource bitmap = frame;
         // Honor JPEG EXIF orientation so phone photographs are not rotated in output.
-        if (decoder.Frames[0].Metadata is BitmapMetadata metadata)
+        if (frame.Metadata is BitmapMetadata metadata)
         {
             try
             {

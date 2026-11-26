@@ -21,8 +21,17 @@ The interface is currently Chinese. Each mode keeps a separate queue for the cur
 
 Folders are not imported recursively. Existing output names receive a numeric suffix. Cancellation preserves earlier completed results and removes incomplete output from the current job.
 
+## Handwriting editor
+
+Click **手写笔迹编辑** in the sidebar to open the editor in a separate window. A single JPEG selected in the queue opens directly. The bundled report layout marks the handwritten and printed areas automatically. For other layouts, draw a selection and protect printed areas by hand. Adjust the shift, local distortion or stroke width, then preview and save a new JPEG.
+
+Character spacing and baseline bounce act on detected groups of ink. Connected handwriting may form a single group. Line spacing adjusts lines within one selected region from the first line onward. Line tilt rotates each line around its center, with positive values raising its right end. The editor tries smaller adjustments if space is limited or the result would collide with another line or a protected area.
+
+The editor uses local Python 3 with Tcl/Tk, OpenCV, NumPy and Pillow. If needed, run `python -m pip install -r .\Handwriting\requirements.txt` from the folder containing `Tide.exe`.
+
 ## Quality and pages
 
+- **HEIC / HEIF** files can be converted to PNG or JPG in the image conversion mode, which exports the first frame. Decoding uses the Windows HEIF Image Extensions. HEVC-compressed files also require HEVC Video Extensions.
 - **PNG:** preserves decoded pixels and transparency losslessly; not all metadata is retained.
 - **JPG:** quality is adjustable from 1–100. Even 100 is lossy. Transparent areas are composited onto white; JPEG EXIF orientation is honored when reading.
 - **PDF to images:** choose 96 / 150 / 200 / 300 / 600 DPI. Leave the page field empty for all pages, or enter a range such as `1-3,5`. Each page is saved separately. Pages exceeding 100 million output pixels require a lower DPI.

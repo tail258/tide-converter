@@ -17,4 +17,8 @@
   </PropertyGroup>
   <ItemGroup><PackageReference Include="PDFsharp" Version="6.2.4" /></ItemGroup>
   <ItemGroup><Resource Include="Assets\Tide.ico" /></ItemGroup>
+  <ItemGroup>
+    <None Update="Handwriting\handwriting_editor.py;Handwriting\handwriting_layout.py;Handwriting\form_profile.json;Handwriting\requirements.txt"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>

@@ -10,6 +10,9 @@
      <RadioButton x:Name="NavPdfImages" Style="{StaticResource Nav}" GroupName="Mode" Tag="PdfImages" Checked="Mode_Checked" Content="▧    PDF 转图片"/>
      <RadioButton x:Name="NavImagePdf" Style="{StaticResource Nav}" GroupName="Mode" Tag="ImagePdf" Checked="Mode_Checked" Content="▥    图片转 PDF"/>
      <RadioButton x:Name="NavImages" Style="{StaticResource Nav}" GroupName="Mode" Tag="Images" Checked="Mode_Checked" Content="⇄    图片互转"/>
+     <Button x:Name="HandwritingButton" Content="✎    手写笔迹编辑" Click="Handwriting_Click" Margin="12,8,12,4" Padding="12,12"
+             Background="#4A5C6A" Foreground="#E2E9EF" BorderBrush="#657687" FontSize="14"
+             ToolTip="打开 JPG 笔迹编辑器，可载入队列中选中的一张 JPG"/>
     </StackPanel>
     <StackPanel Grid.Row="2" Margin="26,10,24,25"><Border Background="#526271" CornerRadius="10" Padding="14"><StackPanel><TextBlock Text="●  文件留在本机" Foreground="#E2E9EF" FontSize="12"/><TextBlock Text="离线转换，不上传文件。&#10;让每一份内容，轻松抵达。" Foreground="#BDCAD5" FontSize="11" LineHeight="21" Margin="0,8,0,0"/></StackPanel></Border><TextBlock Text="TIDE  1.0     /     WINDOWS" Foreground="#CCC9C6" FontSize="9" Margin="0,19,0,0"/></StackPanel>
    </Grid>

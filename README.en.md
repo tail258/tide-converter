@@ -31,7 +31,7 @@ Convert documents and images locally. Your files stay on your computer.
 | **Documents** | DOC ↔ DOCX, DOC / DOCX → PDF | Prefer Word, with LibreOffice as a fallback |
 | **PDF to images** | PDF → PNG / JPG | Multiple pages, page ranges, 96–600 DPI |
 | **Images to PDF** | PNG / JPG / JPEG → PDF | Separate or merged files, reorder pages, original size / A4 |
-| **Image formats** | PNG ↔ JPG | JPG quality from 1–100, PNG transparency |
+| **Image formats** | PNG ↔ JPG, HEIC / HEIF → PNG / JPG | JPG quality from 1–100, PNG transparency |
 
 - **Local processing** — no account required; conversion does not upload your files.
 - **Batch controls** — drag and drop, deduplication, ordering, progress and cancellation.
